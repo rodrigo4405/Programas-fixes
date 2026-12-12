@@ -22,15 +22,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     int *pScr = &scr[0];
     get_res(pScr);
 
-    //printf("%ix%i\n", scr[W], scr[H]);
-
     POINT pnt;
     POINT *pPnt = &pnt;
 
     while (1) {
         get_mouse_pos(pPnt);
         if (pnt.x > scr[W] - widthLims && pnt.y < scr[H] + heightLims) {
-            // printf("{%i (%i), %i (%i)} %li, %li\n", scr[W], scr[W]- widthLims, scr[H], scr[H] + heightLims, pnt.x, pnt.y);
             move_mouse(pScr);
         }
     }
